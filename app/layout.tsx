@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { APP_NAME, APP_TAGLINE } from "@/lib/config";
+import { DevToolsGear } from "@/components/DevToolsGear";
 
 export const metadata: Metadata = {
   title: `${APP_NAME} | Matrix subspace finder`,
@@ -19,6 +20,7 @@ export default function RootLayout({
         <ThemeProvider defaultTheme="system" storageKey="four-spaces-theme">
           {children}
         </ThemeProvider>
+        <DevToolsGear />
       </body>
     </html>
   );
