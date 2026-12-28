@@ -30,7 +30,7 @@ export function StepView({ step, pivotColumns, highlightPivots }: StepViewProps)
                 key={`${r}-${c}`}
                 className={cn(
                   "flex items-center justify-center w-[36px] h-[24px] rounded font-mono text-[13px] font-medium",
-                  isHighlighted ? "bg-black text-white dark:bg-white dark:text-black" : "text-neutral-900 dark:text-neutral-100"
+                  isHighlighted ? "bg-black text-white dark:bg-white dark:text-black dark:shadow-[0_0_10px_rgba(255,255,255,0.55)]" : "text-neutral-900 dark:text-neutral-100"
                 )}
               >
                 {val.toString()}

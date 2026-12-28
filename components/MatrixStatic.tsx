@@ -45,7 +45,7 @@ export function MatrixStatic({ matrix, headers, highlightCols, className }: Matr
                   className={cn(
                     "flex items-center justify-center min-w-[24px] min-h-[24px] px-1 font-mono text-[13px] font-medium whitespace-nowrap",
                     isHighlighted 
-                        ? "bg-black text-white dark:bg-white dark:text-black" 
+                        ? "bg-black text-white dark:bg-white dark:text-black dark:shadow-[0_0_10px_rgba(255,255,255,0.55)]" 
                         : "text-neutral-900 dark:text-neutral-100"
                   )}
                 >

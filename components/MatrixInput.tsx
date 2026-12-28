@@ -72,7 +72,7 @@ export function MatrixInput({ rows, cols, values, onChange, onSubmit }: MatrixIn
             onChange={e => onChange(i, e.target.value)}
             onKeyDown={e => handleKeyDown(e, r, c)}
             onFocus={e => e.currentTarget.select()}
-            className="w-full min-w-0 h-[48px] text-center font-mono text-[15px] bg-transparent border border-neutral-400 placeholder:text-neutral-300 focus:outline-none focus:border-black focus:border-2 transition-colors dark:border-neutral-600 dark:placeholder:text-neutral-700 dark:focus:border-white"
+            className="w-full min-w-0 h-[48px] text-center font-mono text-[15px] bg-transparent border border-neutral-400 placeholder:text-neutral-300 focus:outline-none focus:border-black focus:border-2 transition-colors dark:border-neutral-600 dark:bg-black/60 dark:placeholder:text-neutral-700 dark:focus:border-white dark:focus:shadow-[0_0_14px_rgba(255,255,255,0.35)]"
           />
         );
       })}

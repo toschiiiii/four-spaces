@@ -33,7 +33,7 @@ export function SummaryPanel({ rows, cols, rank, colSpace, rowSpace, nullSpace, 
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
         <div className="shrink-0">
           <p className="text-[10px] font-medium uppercase tracking-widest text-neutral-500">Rank</p>
-          <p className="font-mono text-6xl leading-none mt-1">{rank}</p>
+          <p className="font-mono text-6xl leading-none mt-1 dark:[text-shadow:0_0_28px_rgba(255,255,255,0.45)]">{rank}</p>
           <p className="font-mono text-xs text-neutral-500 mt-3">
             {rows} x {cols} matrix
           </p>

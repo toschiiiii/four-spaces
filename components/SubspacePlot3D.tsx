@@ -634,7 +634,7 @@ export function SubspacePlot3D({ basisVectors, accentColor }: SubspacePlot3DProp
     <div className="relative group select-none" ref={containerRef}>
       <canvas
         ref={canvasRef}
-        className="w-full max-w-[640px] mx-auto aspect-square border border-neutral-400 dark:border-neutral-600 bg-black touch-none"
+        className="w-full max-w-[640px] mx-auto aspect-square border border-neutral-400 dark:border-neutral-600 dark:shadow-[0_0_36px_rgba(255,255,255,0.1)] bg-black touch-none"
       />
 
       <div className="absolute top-3 right-3 flex flex-col gap-1 opacity-0 group-hover:opacity-100 transition-opacity">

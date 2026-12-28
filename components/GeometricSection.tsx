@@ -60,7 +60,7 @@ export function GeometricSection({
                         className={cn(
                             "flex-1 py-2 text-xs font-mono transition-colors",
                             selection === choice 
-                                ? "bg-black text-white dark:bg-white dark:text-black" 
+                                ? "bg-black text-white dark:bg-white dark:text-black dark:shadow-[0_0_10px_rgba(255,255,255,0.55)]" 
                                 : "text-neutral-500 hover:text-black dark:text-neutral-400 dark:hover:text-white"
                         )}
                     >

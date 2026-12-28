@@ -39,7 +39,7 @@ export function SpaceSection({ title, dimension, vectors, explanation, children 
               setCopied(true);
               window.setTimeout(() => setCopied(false), 1200);
             }}
-            className="shrink-0 px-3 py-1.5 text-[10px] font-medium uppercase tracking-widest border border-neutral-400 text-black hover:bg-black hover:text-white hover:border-black transition-colors dark:border-neutral-600 dark:text-white dark:hover:bg-white dark:hover:text-black dark:hover:border-white"
+            className="shrink-0 px-3 py-1.5 text-[10px] font-medium uppercase tracking-widest border border-neutral-400 text-black hover:bg-black hover:text-white hover:border-black transition-colors dark:border-neutral-600 dark:text-white dark:hover:bg-white dark:hover:text-black dark:hover:border-white dark:hover:shadow-[0_0_18px_rgba(255,255,255,0.5)]"
           >
             {copied ? 'Copied' : 'Copy LaTeX'}
           </button>

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Panel } from '@/components/ui/Panel';
 import { Button } from '@/components/ui/Button';
+import { Header } from '@/components/ui/Header';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ArrowLeft } from 'lucide-react';
 import { APP_NAME } from '@/lib/config';
 
@@ -79,22 +81,27 @@ const LINK_CLASS =
   'inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest ' +
   'border border-neutral-400 text-black transition-colors hover:bg-black hover:text-white hover:border-black ' +
   'dark:border-neutral-600 dark:text-white dark:hover:bg-white dark:hover:text-black dark:hover:border-white ' +
+  'hover:shadow-[0_8px_18px_-8px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_0_16px_rgba(255,255,255,0.5)] ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-white';
 
 export default function AboutPage() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen bg-white text-black dark:bg-black dark:text-white p-4 md:p-10">
+    <main className="min-h-screen bg-transparent text-black dark:text-white">
+      <Header>
+        <Button onClick={() => router.push('/')} className="w-fit pl-3 pr-4">
+          <ArrowLeft className="w-4 h-4" />
+          Back
+        </Button>
+        <ThemeToggle />
+      </Header>
+      <div className="p-4 md:p-10">
       <div className="w-full max-w-[1400px] mx-auto space-y-6">
         <Panel>
           <div className="flex flex-col gap-4">
-            <Button onClick={() => router.push('/')} className="w-fit pl-3 pr-4">
-              <ArrowLeft className="w-4 h-4" />
-              Back
-            </Button>
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight">{APP_NAME}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight dark:[text-shadow:0_0_22px_rgba(255,255,255,0.4)]">{APP_NAME}</h1>
               <div className="mt-2 text-sm text-neutral-600 dark:text-neutral-300 space-y-2">
                 <p>
                   <span className="font-bold">Final Project in Linear Algebra (original team project)</span>
@@ -126,7 +133,7 @@ export default function AboutPage() {
           {PEOPLE.map((p) => (
             <Panel key={p.name} className="group p-4 transition-colors hover:border-black dark:hover:border-white">
               <div className="flex items-center gap-4">
-                <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-neutral-300 dark:border-neutral-700 grayscale transition-[filter] duration-300 group-hover:grayscale-0 flex items-center justify-center">
+                <div className="relative w-16 h-16 shrink-0 overflow-hidden border border-neutral-300 dark:border-neutral-700 grayscale transition-[filter,box-shadow] duration-300 group-hover:grayscale-0 group-hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] dark:group-hover:shadow-[0_0_26px_rgba(255,255,255,0.45)] flex items-center justify-center">
                   {p.imageSrc ? (
                     <Image
                       src={p.imageSrc}
@@ -184,6 +191,7 @@ export default function AboutPage() {
             </Panel>
           ))}
         </div>
+      </div>
       </div>
     </main>
   );

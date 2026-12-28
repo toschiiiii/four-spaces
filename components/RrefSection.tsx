@@ -29,7 +29,7 @@ function StepArrow({ label }: { label: string }) {
 
 function RrefFinalTag({ isTranspose }: { isTranspose: boolean }) {
     return (
-        <div className="flex items-center px-2 py-1 bg-black text-white dark:bg-white dark:text-black w-fit mb-2">
+        <div className="flex items-center px-2 py-1 bg-black text-white dark:bg-white dark:text-black dark:shadow-[0_0_12px_rgba(255,255,255,0.5)] w-fit mb-2">
             <span className="text-[10px] font-medium uppercase tracking-widest">
                 {isTranspose ? (
                     <>

@@ -55,3 +55,146 @@ html.light *::-webkit-scrollbar-track { background: #eee; }
 html.light *::-webkit-scrollbar-thumb { background: #000; }
 html.dark *::-webkit-scrollbar-track { background: #111; }
 html.dark *::-webkit-scrollbar-thumb { background: #fff; }
+
+/* ---------- Night sky (dark mode only, see components/NightSky.tsx) ---------- */
+
+.sky-glow {
+  background:
+    radial-gradient(70% 55% at 50% -10%, rgba(255, 255, 255, 0.26), transparent 72%),
+    radial-gradient(50% 40% at 8% 108%, rgba(255, 255, 255, 0.14), transparent 72%),
+    radial-gradient(40% 35% at 98% 45%, rgba(255, 255, 255, 0.09), transparent 72%);
+  animation: sky-breathe 12s ease-in-out infinite;
+}
+
+.sky-twinkle-a { animation: sky-twinkle 5s ease-in-out infinite; }
+.sky-twinkle-b { animation: sky-twinkle 7s ease-in-out infinite 1.5s; }
+.sky-twinkle-c { animation: sky-twinkle 4s ease-in-out infinite 0.8s; }
+
+.sky-shooting-star {
+  top: 9%;
+  left: 12%;
+  width: 150px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+  transform: rotate(32deg);
+  animation: sky-shoot 16s linear infinite 4s;
+}
+
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes sky-breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+
+@keyframes sky-shoot {
+  0%, 90% { opacity: 0; transform: rotate(32deg) translateX(0); }
+  91% { opacity: 1; }
+  97% { opacity: 0; transform: rotate(32deg) translateX(620px); }
+  100% { opacity: 0; transform: rotate(32deg) translateX(620px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-glow,
+  .sky-twinkle-a,
+  .sky-twinkle-b,
+  .sky-twinkle-c,
+  .sky-shooting-star {
+    animation: none;
+  }
+  .sky-shooting-star { display: none; }
+}
+
+/* ---------- Light mode sky (see DaySky in components/NightSky.tsx) ---------- */
+
+.day-grid {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 40%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(75% 65% at 50% 40%, #000 20%, transparent 100%);
+}
+
+.day-orb {
+  border-radius: 9999px;
+  will-change: transform;
+}
+.day-orb-a {
+  top: -22vmax; left: -14vmax; width: 60vmax; height: 60vmax;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.10), transparent);
+  animation: day-drift-a 34s ease-in-out infinite;
+}
+.day-orb-b {
+  bottom: -26vmax; right: -16vmax; width: 66vmax; height: 66vmax;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.09), transparent);
+  animation: day-drift-b 41s ease-in-out infinite;
+}
+.day-orb-c {
+  top: 30vh; left: 38vw; width: 36vmax; height: 36vmax;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.05), transparent);
+  animation: day-drift-a 47s ease-in-out infinite reverse;
+}
+.day-shimmer {
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%);
+  background-size: 250% 100%;
+  opacity: 0.55;
+  animation: day-shimmer 14s ease-in-out infinite;
+}
+
+@keyframes day-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(7vmax, 5vmax, 0); }
+}
+@keyframes day-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-8vmax, -4vmax, 0); }
+}
+@keyframes day-shimmer {
+  0% { background-position: 130% 0; }
+  100% { background-position: -130% 0; }
+}
+
+/* ---------- Pointer glow: soft light that follows the cursor ---------- */
+
+.pointer-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 680px;
+  height: 680px;
+  z-index: -5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.055), transparent);
+}
+.dark .pointer-glow {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.11), transparent);
+}
+
+/* ---------- Extra glow ---------- */
+
+.dark h1,
+.dark h2,
+.dark h3 {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+}
+
+@keyframes btn-glow {
+  0%, 100% { box-shadow: 0 0 14px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(255, 255, 255, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-orb,
+  .day-shimmer,
+  .pointer-glow {
+    animation: none;
+  }
+  .day-shimmer { display: none; }
+}

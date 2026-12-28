@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Bolt, RotateCcw } from 'lucide-react';
 import { Panel } from '@/components/ui/Panel';
 import { Button } from '@/components/ui/Button';
+import { Header, SOLID_BAR, SOLID_RAIL } from '@/components/ui/Header';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { MatrixInput } from '@/components/MatrixInput';
 import { RrefSection } from '@/components/RrefSection';
@@ -43,7 +44,7 @@ function SizePicker({ label, value, onPick }: { label: string; value: number; on
             className={cn(
               'w-9 h-8 text-xs font-mono transition-colors',
               value === n
-                ? 'bg-black text-white dark:bg-white dark:text-black'
+                ? 'bg-black text-white dark:bg-white dark:text-black dark:shadow-[0_0_12px_rgba(255,255,255,0.5)]'
                 : 'text-neutral-500 hover:text-black dark:hover:text-white'
             )}
           >
@@ -144,11 +145,11 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-white text-black dark:bg-black dark:text-white lg:grid lg:grid-cols-[400px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-transparent text-black dark:text-white lg:grid lg:grid-cols-[400px_minmax(0,1fr)]">
       {/* Left rail: brand, matrix input, controls */}
-      <aside className="flex flex-col gap-8 p-6 border-b border-black dark:border-white lg:border-b-0 lg:border-r lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{APP_NAME}</h1>
+      <aside className={cn('relative z-40 flex flex-col gap-8 p-6 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto', SOLID_RAIL)}>
+        <div className={cn('sticky top-0 z-20 -mx-6 -mt-6 flex flex-col justify-center px-6 py-5 lg:-top-6 lg:h-[104px] lg:py-0', SOLID_BAR)}>
+          <h1 className="text-3xl font-semibold tracking-tight dark:[text-shadow:0_0_24px_rgba(255,255,255,0.4)]">{APP_NAME}</h1>
           <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">{APP_TAGLINE}</p>
         </div>
 
@@ -189,7 +190,7 @@ export default function Home() {
               <button
                 key={ex.label}
                 onClick={() => loadExample(ex.data)}
-                className="px-3 py-1.5 text-xs border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-colors dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
+                className="px-3 py-1.5 text-xs border border-neutral-300 hover:border-black hover:bg-black hover:text-white transition-all hover:shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)] dark:border-neutral-700 dark:hover:border-white dark:hover:bg-white dark:hover:text-black dark:hover:shadow-[0_0_18px_rgba(255,255,255,0.45)]"
               >
                 {ex.label}
               </button>
@@ -203,8 +204,8 @@ export default function Home() {
       </aside>
 
       {/* Right: results workspace */}
-      <section className="p-6 lg:p-10 space-y-8 min-w-0">
-        <header className="flex items-center justify-between">
+      <section className="min-w-0">
+        <Header className="lg:h-[104px]">
           <h2 className="text-[13px] font-semibold uppercase tracking-widest">
             {result ? `Results for a ${rows} x ${cols} matrix` : 'Results'}
           </h2>
@@ -214,8 +215,9 @@ export default function Home() {
               About
             </Button>
           </div>
-        </header>
+        </Header>
 
+        <div className="p-6 lg:p-10 space-y-8">
         {!result && (
           <div className="border border-dashed border-neutral-400 dark:border-neutral-600 p-10 lg:p-16">
             <p className="text-2xl font-semibold tracking-tight">Enter a matrix, then press Calculate.</p>
@@ -325,6 +327,7 @@ export default function Home() {
             </div>
           </>
         )}
+        </div>
       </section>
     </main>
   );
